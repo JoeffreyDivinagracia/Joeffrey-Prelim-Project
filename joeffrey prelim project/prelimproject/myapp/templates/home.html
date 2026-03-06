@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mario Weather System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#74ebd5,#ACB6E5);
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+        }
+
+        header{
+            background:#2c3e50;
+            color:white;
+            padding:20px;
+            text-align:center;
+            font-size:26px;
+            font-weight:600;
+        }
+
+        nav{
+            background:#34495e;
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            padding:12px;
+            flex-wrap:wrap;
+        }
+
+        nav button{
+            background:#1abc9c;
+            border:none;
+            padding:10px 20px;
+            color:white;
+            font-weight:600;
+            border-radius:8px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        nav button:hover{
+            background:#16a085;
+        }
+
+        .container{
+            width:90%;
+            max-width:1000px;
+            margin:30px auto;
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .section{
+            display:none;
+        }
+
+        .active{
+            display:block;
+        }
+
+        h2{
+            margin-bottom:15px;
+            color:#2c3e50;
+        }
+
+        .weather-box{
+            margin-top:15px;
+            padding:15px;
+            background:#ecf0f1;
+            border-radius:10px;
+        }
+
+        footer{
+            margin-top:auto;
+            text-align:center;
+            padding:15px;
+            background:#2c3e50;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🌤 Mario Weather Monitoring System
+</header>
+
+<nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('contact')">Contact</button>
+    <button onclick="showSection('weather'); getWeather();">Weather</button>
+</nav>
+
+<div class="container">
+
+    <div id="home" class="section active">
+        <h2>Welcome to Mario Weather System</h2>
+        <p>This system provides accurate and reliable weather forecasts.</p>
+    </div>
+
+    <div id="about" class="section">
+        <h2>About This System</h2>
+        <p>The Mario Weather System gives real-time weather updates for Bohol.</p>
+    </div>
+
+    <div id="contact" class="section">
+        <h2>Contact Us</h2>
+        <p>Email: marioweather@gmail.com</p>
+        <p>Phone: +63 912 345 6789</p>
+    </div>
+
+    <!-- WEATHER -->
+    <div id="weather" class="section">
+        <h2>Today's Weather - Bohol, Philippines</h2>
+        <div class="weather-box" id="weatherData">
+            Loading weather data...
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Mario Weather System | Designed by Mario Jr.
+</footer>
+
+<script>
+    function showSection(sectionId) {
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(sectionId).classList.add('active');
+    }
+
+    function getWeather() {
+        // Bohol coordinates
+        const latitude = 9.8500;
+        const longitude = 124.1435;
+
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`)
+        .then(response => response.json())
+        .then(data => {
+            const weather = data.current_weather;
+
+            document.getElementById("weatherData").innerHTML = `
+                <p><strong>Location:</strong> Bohol, Philippines</p>
+                <p><strong>Temperature:</strong> ${weather.temperature}°C</p>
+                <p><strong>Wind Speed:</strong> ${weather.windspeed} km/h</p>
+                <p><strong>Weather Code:</strong> ${weather.weathercode}</p>
+                <p><strong>Last Updated:</strong> ${weather.time}</p>
+            `;
+        })
+        .catch(() => {
+            document.getElementById("weatherData").innerHTML =
+                "Unable to load weather data. Please check your internet connection.";
+        });
+    }
+</script>
+
+</body>
+</html>

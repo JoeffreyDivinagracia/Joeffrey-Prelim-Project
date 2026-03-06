@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mario Weather Monitoring System - Bohol</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    padding:20px;
+    background: linear-gradient(270deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff);
+    background-size: 1400% 1400%;
+    animation: rainbow 20s ease infinite;
+}
+
+/* Rainbow Animation */
+@keyframes rainbow {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Outer Frame with rainbow border */
+.frame {
+    padding: 8px; /* space between border and container */
+    border-radius: 25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 4px solid;
+    border-image-slice: 1;
+    border-width: 4px;
+    border-image-source: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* Glass container inside frame */
+.container {
+    width:100%;
+    max-width:420px;
+    padding:40px 30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Title */
+h1 {
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:5px;
+    text-align:center;
+}
+
+.admin {
+    font-weight:500;
+    margin-bottom:25px;
+    color:#ffd1ff;
+    text-align:center;
+}
+
+/* Dropdown */
+select {
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+/* Weather card */
+.weather-box {
+    margin-top:20px;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.2);
+    width:100%;
+    display:none;
+    text-align:left;
+    border:2px solid rgba(255,255,255,0.3); /* subtle inner border */
+}
+
+/* Weather card text */
+.weather-box h2 {
+    margin-bottom:10px;
+}
+
+.weather-box p {
+    margin:5px 0;
+    font-size:15px;
+}
+
+/* Buttons container */
+.button-group {
+    width:100%;
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px; /* space between buttons */
+}
+
+button {
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* Check Weather */
+.check {
+    background:#00e0ff;
+    color:#000;
+}
+
+.check:hover {
+    background:#00bcd4;
+    transform:scale(1.03);
+}
+
+/* Clear Button */
+.clear {
+    background:#ffc107;
+    color:black;
+}
+
+.clear:hover {
+    background:#ffb300;
+    transform:scale(1.03);
+}
+
+/* Logout Button */
+.logout {
+    background:#ff4d6d;
+    color:white;
+}
+
+.logout:hover {
+    background:#ff1e4d;
+    transform:scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+    <div class="container">
+
+        <h1>joeffrey Weather System</h1>
+        <div class="admin">Welcome, ADMIN!</div>
+
+        <select id="city">
+            <option value="Tagbilaran">Tagbilaran City</option>
+            <option value="Ubay">Ubay</option>
+            <option value="Talibon">Talibon</option>
+            <option value="Tubigon">Tubigon</option>
+            <option value="Jagna">Jagna</option>
+            <option value="Panglao">Panglao</option>
+        </select>
+
+        <!-- Weather Card -->
+        <div class="weather-box" id="weatherBox">
+            <h2 id="cityName"></h2>
+            <p id="temperature"></p>
+            <p id="weather"></p>
+            <p id="humidity"></p>
+            <p id="wind"></p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <button class="check" onclick="getWeather()">Check Weather</button>
+            <button class="clear" onclick="clearWeather()">Clear</button>
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function getWeather(){
+    const city = document.getElementById("city").value;
+    const apiKey = "6da2f68ec172cf3cf6ca7c3147ed24f3";
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city},PH&units=metric&appid=${apiKey}`)
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("weatherBox").style.display="block";
+        document.getElementById("cityName").innerHTML = data.name;
+        document.getElementById("temperature").innerHTML = "Temperature: " + data.main.temp + " °C";
+        document.getElementById("weather").innerHTML = "Weather: " + data.weather[0].description;
+        document.getElementById("humidity").innerHTML = "Humidity: " + data.main.humidity + "%";
+        document.getElementById("wind").innerHTML = "Wind Speed: " + data.wind.speed + " m/s";
+    });
+}
+
+function clearWeather(){
+    document.getElementById("weatherBox").style.display="none";
+    document.getElementById("cityName").innerHTML = "";
+    document.getElementById("temperature").innerHTML = "";
+    document.getElementById("weather").innerHTML = "";
+    document.getElementById("humidity").innerHTML = "";
+    document.getElementById("wind").innerHTML = "";
+}
+
+function logout(){
+    window.location.href="/logout/";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow: hidden;
+    background: #1a1a2e; /* fallback color */
+}
+
+/* Animated shapes */
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 15s linear infinite;
+}
+
+.shape1 { width:100px; height:100px; background:#ff4d6d; top:10%; left:5%; animation-duration: 18s;}
+.shape2 { width:150px; height:150px; background:#00e0ff; top:60%; left:20%; animation-duration: 22s;}
+.shape3 { width:80px; height:80px; background:#ffc107; top:30%; left:70%; animation-duration: 20s;}
+.shape4 { width:120px; height:120px; background:#ff7a18; top:75%; left:80%; animation-duration: 25s;}
+.shape5 { width:60px; height:60px; background:#8f00ff; top:50%; left:50%; animation-duration: 30s;}
+
+@keyframes float {
+    0% { transform: translateY(0px) translateX(0px) rotate(0deg);}
+    25% { transform: translateY(-20px) translateX(15px) rotate(45deg);}
+    50% { transform: translateY(20px) translateX(-15px) rotate(90deg);}
+    75% { transform: translateY(-15px) translateX(10px) rotate(135deg);}
+    100% { transform: translateY(0px) translateX(0px) rotate(360deg);}
+}
+
+/* Outer Frame */
+.frame {
+    position: relative; /* to be on top of shapes */
+    z-index: 1;
+    padding: 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border: 4px solid;
+    border-image-slice: 1;
+    border-width: 4px;
+    border-image-source: linear-gradient(45deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#8f00ff);
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+/* Login Card */
+.login-container {
+    width:360px;
+    padding:40px;
+    border-radius:15px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    text-align:center;
+    color:white;
+    position: relative;
+    z-index: 2;
+}
+
+/* Title */
+.login-container h2 {
+    margin-bottom:25px;
+    font-weight:600;
+    color:#ffd1ff;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom:18px;
+}
+
+.input-group input {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+    background: rgba(255,255,255,0.1);
+    color:white;
+}
+
+.input-group input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+/* Login Button */
+.login-btn {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#ff7a18;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+.login-btn:hover {
+    background:#ff9a3c;
+    transform:scale(1.02);
+}
+
+/* Forgot Password */
+.forgot {
+    margin-top:15px;
+    font-size:13px;
+}
+
+.forgot a {
+    color:#fff;
+    text-decoration:none;
+    opacity:0.8;
+}
+
+.forgot a:hover {
+    opacity:1;
+    text-decoration:underline;
+}
+
+/* Error Message */
+.error {
+    margin-top:15px;
+    color:#ffbaba;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Animated shapes behind -->
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+<div class="shape shape5"></div>
+
+<div class="frame">
+    <div class="login-container">
+
+        <h2>Admin Login</h2>
+
+        <form method="post">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button class="login-btn" type="submit">Login</button>
+
+        <div class="forgot">
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        </form>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
